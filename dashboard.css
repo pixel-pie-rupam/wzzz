@@ -1,0 +1,136 @@
+/* css/dashboard.css */
+:root {
+  --sidebar-width: 220px;
+}
+
+body {
+  background: #f4f6fb;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: #1a1d23 !important;
+  border-right: 1px solid #2d3748;
+}
+
+.sidebar .nav-link {
+  border-radius: 8px;
+  margin: 2px 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+/* Stat cards */
+.stat-card {
+  border-radius: 14px !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important;
+}
+
+/* Cards */
+.card {
+  border-radius: 12px !important;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  font-size: 0.95rem;
+}
+
+/* Table */
+#recent-alerts-table tbody tr:hover,
+#all-alerts-table tbody tr:hover {
+  background: #eef2ff;
+  cursor: pointer;
+}
+
+/* Level badges */
+.level-badge {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.level-critical { background: #dc2626; color: #fff; }
+.level-high     { background: #ea580c; color: #fff; }
+.level-medium   { background: #d97706; color: #fff; }
+.level-low      { background: #16a34a; color: #fff; }
+
+/* Agent cards */
+.agent-card {
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.agent-card:hover {
+  transform: translateY(-2px);
+}
+
+.agent-status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.status-active       { background: #16a34a; box-shadow: 0 0 6px #16a34a88; }
+.status-disconnected { background: #dc2626; }
+.status-pending      { background: #d97706; }
+.status-never        { background: #6b7280; }
+
+/* Toast */
+.toast-notification {
+  min-width: 280px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* Pulse animation for live badge */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+#connection-status i {
+  animation: pulse 2s infinite;
+}
+
+/* IP highlight */
+.ip-badge {
+  font-family: monospace;
+  background: #1e293b;
+  color: #60a5fa;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+/* Slack log */
+.slack-log-entry {
+  border-left: 3px solid #4ade80;
+  background: #f0fdf4;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.83rem;
+}
+
+.slack-log-entry.failed {
+  border-color: #f87171;
+  background: #fef2f2;
+}
